@@ -1,5 +1,7 @@
 # Stock Constraint Picker
 
+> **Disclaimer:** The views and opinions expressed in this repository are solely my own and do not represent the views or opinions of Amazon or its affiliates.
+
 Educational stock-selection API backed by a real OR-Tools CP-SAT constraint model. The app chooses whole-share positions from a synthetic stock universe while satisfying budget, diversification, risk, yield, beta, ESG, and sector-cap constraints.
 
 This is a portfolio optimization demo, not financial advice. The symbols and company names are synthetic, no live market data is used, and the app does not recommend or execute trades.
