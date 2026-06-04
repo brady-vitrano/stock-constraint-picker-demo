@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stock Constraint Picker</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="header">
+        <div>
+          <p class="eyebrow">CP-SAT portfolio lab</p>
+          <h1>Stock Constraint Picker</h1>
+        </div>
+        <div class="status">
+          <span id="health-dot"></span>
+          <span id="health-text">checking</span>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <form id="optimizer-form" class="panel controls">
+          <label>
+            Budget
+            <input name="budgetCents" type="number" min="10000" step="1000" value="5000000" />
+          </label>
+          <label>
+            Positions
+            <span class="inline">
+              <input name="minPositions" type="number" min="1" max="25" value="4" />
+              <input name="maxPositions" type="number" min="1" max="25" value="6" />
+            </span>
+          </label>
+          <label>
+            Max risk bps
+            <input name="maxWeightedRiskBps" type="number" min="0" max="10000" value="3100" />
+          </label>
+          <label>
+            Min dividend bps
+            <input name="minWeightedDividendBps" type="number" min="0" max="3000" value="130" />
+          </label>
+          <label>
+            Max beta bps
+            <input name="maxWeightedBetaBps" type="number" min="0" max="30000" value="10800" />
+          </label>
+          <label>
+            Min ESG score
+            <input name="minWeightedEsgScore" type="number" min="0" max="100" value="82" />
+          </label>
+          <button type="submit">Optimize</button>
+          <p class="note">Synthetic sample data only. This is not financial advice.</p>
+        </form>
+
+        <section class="panel results">
+          <div class="result-head">
+            <div>
+              <p class="eyebrow">Solver result</p>
+              <h2 id="result-title">Ready</h2>
+            </div>
+            <span id="solver-time">0 ms</span>
+          </div>
+
+          <div class="metrics">
+            <article>
+              <span>Invested</span>
+              <strong id="invested">$0</strong>
+            </article>
+            <article>
+              <span>Expected return</span>
+              <strong id="return">0 bps</strong>
+            </article>
+            <article>
+              <span>Risk</span>
+              <strong id="risk">0 bps</strong>
+            </article>
+            <article>
+              <span>Positions</span>
+              <strong id="positions">0</strong>
+            </article>
+          </div>
+
+          <div class="holdings">
+            <table>
+              <thead>
+                <tr>
+                  <th>Symbol</th>
+                  <th>Sector</th>
+                  <th>Shares</th>
+                  <th>Weight</th>
+                </tr>
+              </thead>
+              <tbody id="holdings-body">
+                <tr><td colspan="4">Submit constraints to solve a portfolio.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
+

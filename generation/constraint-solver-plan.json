@@ -1,0 +1,42 @@
+{
+  "scenario": "synthetic-stock-portfolio-constraint-picker",
+  "runtime": {
+    "service": "Python FastAPI",
+    "solver": "OR-Tools CP-SAT",
+    "startup": "Docker Compose"
+  },
+  "problem": {
+    "decisionVariables": [
+      {
+        "name": "shares[i]",
+        "type": "integer",
+        "meaning": "whole shares to buy for each synthetic stock candidate"
+      },
+      {
+        "name": "selected[i]",
+        "type": "boolean",
+        "meaning": "whether a candidate appears in the returned portfolio"
+      }
+    ],
+    "hardConstraints": [
+      "invested capital must not exceed the submitted budget",
+      "minimum invested capital percent must be reached",
+      "position count must stay within submitted min/max bounds",
+      "sector exposure must stay under submitted sector caps",
+      "weighted portfolio risk must not exceed the submitted cap",
+      "weighted portfolio beta must not exceed the submitted cap",
+      "weighted portfolio dividend yield must meet the submitted floor",
+      "weighted ESG score must meet the submitted floor"
+    ],
+    "objective": "maximize integer utility from expected return, dividend yield, ESG score, risk penalty, and beta penalty"
+  },
+  "publicSafety": {
+    "marketData": "synthetic sample universe only",
+    "advice": "not financial advice"
+  },
+  "scopeNote": {
+    "observed": "The available local solver adapter surface is currently specialized for employee work scheduling shapes.",
+    "decision": "This standalone demo uses a direct CP-SAT model in the app repo and does not modify upstream sources to force a generic portfolio adapter."
+  }
+}
+

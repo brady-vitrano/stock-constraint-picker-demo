@@ -1,0 +1,17 @@
+services:
+  stock-picker:
+    build:
+      context: .
+      dockerfile: app/Dockerfile
+    image: stock-constraint-picker-demo:local
+    ports:
+      - "8097:8080"
+    environment:
+      SOLVER_MAX_SECONDS: "2.0"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=2).read()"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+

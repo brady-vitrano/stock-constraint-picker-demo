@@ -1,0 +1,95 @@
+{
+  "scenario": "stock-constraint-picker",
+  "repoPath": "/Users/brady/Projects/stock-constraint-picker-demo",
+  "measurementTimezone": "UTC",
+  "sourceInputs": {
+    "constraintSolverPlanPath": "generation/constraint-solver-plan.json",
+    "constraintSolverPlanBytes": 1681,
+    "sampleUniversePath": "app/sample_universe.json",
+    "sampleUniverseBytes": 4122,
+    "sampleUniverseCount": 16
+  },
+  "generationWallClock": {
+    "startedAtUtc": "2026-06-04T04:06:19Z",
+    "endedAtUtc": "2026-06-04T04:10:52Z",
+    "elapsedSeconds": 273,
+    "measurementQuality": "start timestamp captured before repo/spec work; end timestamp is the UTC mtime of the generated app/proof-script file batch",
+    "phasesIncluded": [
+      "solver support inspection",
+      "scenario design",
+      "standalone repo scaffold",
+      "FastAPI service code",
+      "OR-Tools CP-SAT model",
+      "synthetic universe",
+      "Dockerfile and Compose startup path",
+      "test and proof script authoring"
+    ],
+    "commands": [
+      "mkdir -p /Users/brady/Projects/stock-constraint-picker-demo/{app/static,scripts,generation,tests}",
+      "file creation through patch application"
+    ]
+  },
+  "dockerEndpointProof": {
+    "startedAtUtc": "2026-06-04T04:14:11.638Z",
+    "endedAtUtc": "2026-06-04T04:15:05.673Z",
+    "elapsedSeconds": 54.035,
+    "command": "PROOF_NO_CACHE=1 node scripts/prove-docker-optimization.mjs",
+    "commandsIncluded": [
+      "docker compose down --remove-orphans",
+      "docker compose build --no-cache",
+      "docker compose up -d",
+      "GET http://127.0.0.1:8097/health",
+      "POST http://127.0.0.1:8097/optimize",
+      "docker compose down --remove-orphans"
+    ],
+    "runtimePath": "Docker Compose only",
+    "testResult": "2 passed in 0.44s inside Docker build",
+    "healthResult": {
+      "status": "ok",
+      "solver": "ortools-cp-sat",
+      "universeSize": 16,
+      "sampleData": true
+    },
+    "optimizeResult": {
+      "status": "OPTIMAL",
+      "solverWallMs": 39,
+      "investedCents": 5000000,
+      "positionCount": 5,
+      "constraintReceiptsPassed": 15
+    },
+    "logPath": "generation/docker-optimization-proof.log",
+    "timingPath": "generation/docker-optimization-proof-timing.json"
+  },
+  "endToEndTaskWallClock": {
+    "startedAtUtc": "2026-06-04T04:06:19Z",
+    "endedAtUtc": "2026-06-04T04:17:05Z",
+    "elapsedSeconds": 646,
+    "measurementQuality": "start timestamp captured before repo/spec work; end timestamp captured after README, metrics, Docker proof, and public-repo scan",
+    "phasesIncluded": [
+      "solver support inspection",
+      "repo/spec work",
+      "app implementation",
+      "Docker endpoint proof",
+      "browser UI check attempt",
+      "README and metrics handoff",
+      "public-repo scan"
+    ]
+  },
+  "repoMetrics": {
+    "generatedFileCount": 18,
+    "generatedLoc": 1825,
+    "appCodeLoc": 914,
+    "testLoc": 70,
+    "proofScriptLoc": 139
+  },
+  "verification": {
+    "dockerProof": "passed",
+    "buildTimeTests": "passed",
+    "endpointExercise": "passed",
+    "browserUiCheck": "blocked by in-app Browser local URL policy after tab crash; API/UI files remain served by Docker app"
+  },
+  "publicSafety": {
+    "marketData": "synthetic",
+    "financialAdvice": false
+  }
+}
